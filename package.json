@@ -31,7 +31,17 @@
   ],
   "author": "DM WebSoft LLP (DMAI)",
   "license": "MIT",
-  "homepage": "https://www.dmwebsoft.com",
+  "homepage": "https://github.com/DM-WebSoft-LLP/wordpress-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DM-WebSoft-LLP/wordpress-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DM-WebSoft-LLP/wordpress-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.0",
     "zod": "^3.23.8"
