@@ -1,0 +1,43 @@
+{
+  "name": "@dmwebsoft/wordpress-mcp",
+  "version": "0.1.0",
+  "description": "An MCP server that lets Claude read and manage a WordPress + WooCommerce site in natural language, over the WordPress REST API.",
+  "type": "module",
+  "bin": {
+    "wordpress-mcp": "build/index.js"
+  },
+  "files": [
+    "build"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', 0o755)\"",
+    "start": "node build/index.js",
+    "selftest": "node build/selftest.js",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "wordpress",
+    "woocommerce",
+    "rest-api",
+    "claude",
+    "ai",
+    "dmwebsoft"
+  ],
+  "author": "DM WebSoft LLP (DMAI)",
+  "license": "MIT",
+  "homepage": "https://www.dmwebsoft.com",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
