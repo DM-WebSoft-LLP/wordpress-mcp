@@ -1,5 +1,5 @@
 {
-  "name": "@dmwebsoft/wordpress-mcp",
+  "name": "@dmwebsoftllc/wordpress-mcp",
   "version": "0.1.0",
   "description": "An MCP server that lets Claude read and manage a WordPress + WooCommerce site in natural language, over the WordPress REST API.",
   "type": "module",

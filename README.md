@@ -70,7 +70,7 @@ Then add it to **Claude Desktop** (`claude_desktop_config.json`) or **Claude Cod
 
 Restart the client and ask: *"List my 5 most recent draft posts."*
 
-> **Coming to npm** as `@dmwebsoft/wordpress-mcp` — you'll be able to run it with `npx -y @dmwebsoft/wordpress-mcp` instead of a local build.
+> **Coming to npm** as `@dmwebsoftllc/wordpress-mcp` — you'll be able to run it with `npx -y @dmwebsoftllc/wordpress-mcp` instead of a local build.
 
 ---
 
