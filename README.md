@@ -1,5 +1,12 @@
 # WordPress MCP Server
 
+![MCP](https://img.shields.io/badge/MCP-Model_Context_Protocol-0A0A0A?style=flat&logo=anthropic&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Node](https://img.shields.io/badge/Node-%E2%89%A518-339933?style=flat&logo=nodedotjs&logoColor=white)
+![19 tools](https://img.shields.io/badge/tools-19-5A4FCF?style=flat)
+![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat)
+![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)
+
 > An AI Pod by DMAI — the AI studio at DM WebSoft.
 
 **Let Claude read and manage your WordPress & WooCommerce site — in plain English.**
