@@ -41,23 +41,22 @@ Tools that create, update, or delete are clearly marked and modify your **live**
 
 ---
 
-## Quickstart (local — the working path)
+## Quickstart — one command, no clone, no install
+
+Run the latest straight from GitHub. It builds on first run; with no `WP_URL` it starts in **mock mode** so you can try it instantly:
 
 ```bash
-git clone https://github.com/DM-WebSoft-LLP/wordpress-mcp.git
-cd wordpress-mcp
-npm install
-npm run build
+npx -y github:DM-WebSoft-LLP/wordpress-mcp
 ```
 
-Then add it to **Claude Desktop** (`claude_desktop_config.json`) or **Claude Code** (`.mcp.json`):
+Add it to **Claude Desktop** (`claude_desktop_config.json`) or **Claude Code** (`.mcp.json`):
 
 ```json
 {
   "mcpServers": {
     "wordpress": {
-      "command": "node",
-      "args": ["/absolute/path/to/wordpress-mcp/build/index.js"],
+      "command": "npx",
+      "args": ["-y", "github:DM-WebSoft-LLP/wordpress-mcp"],
       "env": {
         "WP_URL": "https://your-site.com",
         "WP_USERNAME": "admin",
@@ -70,7 +69,36 @@ Then add it to **Claude Desktop** (`claude_desktop_config.json`) or **Claude Cod
 
 Restart the client and ask: *"List my 5 most recent draft posts."*
 
-> **Coming to npm** as `@dmwebsoft/wordpress-mcp` — you'll be able to run it with `npx -y @dmwebsoft/wordpress-mcp` instead of a local build.
+### Other ways to run it
+
+<details>
+<summary><b>Local build</b></summary>
+
+```bash
+git clone https://github.com/DM-WebSoft-LLP/wordpress-mcp.git
+cd wordpress-mcp && npm install && npm run build
+node build/index.js        # point the client's command/args at this absolute path
+```
+</details>
+
+<details>
+<summary><b>Docker</b></summary>
+
+```bash
+docker build -t wordpress-mcp .
+docker run -i --rm \
+  -e WP_URL=https://your-site.com \
+  -e WP_USERNAME=admin \
+  -e WP_APP_PASSWORD="xxxx xxxx xxxx xxxx" \
+  wordpress-mcp
+```
+</details>
+
+<details>
+<summary><b>Smithery</b></summary>
+
+One-click install on [smithery.ai](https://smithery.ai) — configured via <a href="smithery.yaml"><code>smithery.yaml</code></a>.
+</details>
 
 ---
 

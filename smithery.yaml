@@ -1,0 +1,39 @@
+# Smithery configuration — https://smithery.ai/docs/config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      wpUrl:
+        type: string
+        title: WordPress site URL
+        description: "Base URL of your site, e.g. https://example.com. Leave empty to run in mock mode with bundled sample data."
+      wpUsername:
+        type: string
+        title: WordPress username
+      wpAppPassword:
+        type: string
+        title: Application password
+        description: "An Application Password (Users -> Profile -> Application Passwords). Not your login password."
+      readOnly:
+        type: boolean
+        title: Read-only mode
+        default: true
+        description: "When true, write tools are disabled — the agent can read but not change the site."
+    required: []
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['build/index.js'],
+      env: {
+        WP_URL: config.wpUrl || '',
+        WP_USERNAME: config.wpUsername || '',
+        WP_APP_PASSWORD: config.wpAppPassword || '',
+        WP_MCP_READONLY: config.readOnly === false ? 'false' : 'true'
+      }
+    })
+  exampleConfig:
+    wpUrl: https://example.com
+    wpUsername: admin
+    wpAppPassword: xxxx xxxx xxxx xxxx
+    readOnly: true
